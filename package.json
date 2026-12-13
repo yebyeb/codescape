@@ -6,7 +6,7 @@
   "main": "src/index.mjs",
   "types": "src/index.d.ts",
   "repository": { "type": "git", "url": "https://github.com/yebyeb/codescape.git" },
-  "homepage": "https://yebyeb.github.io/codescape/",
+  "homepage": "https://karayelgames.me/codescape/",
   "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.mjs" } },
   "bin": { "codescape": "src/cli.mjs" },
   "files": ["src"],
