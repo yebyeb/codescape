@@ -15,7 +15,7 @@ figure div svg{width:100%;height:100%;display:block}figcaption{font-size:13px;ma
 <div class="bar" id="t"></div><div class="bar"><button id="s">New variation</button></div>
 <div class="grid" id="g"></div>
 <script type="module">
-import { renderLandscape, SCENES, TIMES_OF_DAY } from '../src/index.mjs';
+import { renderLandscape, SCENES, TIMES_OF_DAY } from '../src/index.mjs?v=0.1.1';
 let time = 'day', seed = 0; const g = document.getElementById('g'), t = document.getElementById('t');
 function draw() { g.innerHTML = ''; for (const s of SCENES) { const f = document.createElement('figure'); f.innerHTML = `<div>${renderLandscape(s, { time, seed })}</div><figcaption>${s}</figcaption>`; g.appendChild(f); }
   [...t.children].forEach(b => b.classList.toggle('on', b.textContent === time)); }
