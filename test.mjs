@@ -8,3 +8,8 @@ for (const s of SCENES) for (const time of TIMES_OF_DAY) for (const seed of [0, 
   n++;
 }
 console.log(`ok: ${SCENES.length} scenes, ${n} renders`);
+{ const a = renderLandscape('lake', { seed: 0 }), b = renderLandscape('beach', { seed: 0 });
+  const ids = s => new Set([...s.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
+  const A = ids(a); for (const x of ids(b)) if (A.has(x)) throw new Error('id clash ' + x);
+  for (const m of a.matchAll(/url\(#([^)]+)\)/g)) if (!A.has(m[1])) throw new Error('dangling ref ' + m[1]);
+  console.log('ok: ids unique across scenes'); }

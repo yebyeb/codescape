@@ -1,6 +1,6 @@
 {
   "name": "codescape",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Procedural nature landscapes as pure SVG: 42 scenes, sunrise/day/sunset, seeded variations. Zero dependencies.",
   "type": "module",
   "main": "src/index.mjs",
