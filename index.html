@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>codescape gallery</title>
+<style>
+body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#f3efe6;color:#2a2620}
+header{padding:22px 24px 8px}h1{margin:0;font-size:26px}p{margin:6px 0 0;color:#6a6254}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px}
+button{font:inherit;padding:7px 14px;border:1.5px solid #2a2620;border-radius:20px;background:#fff;cursor:pointer}
+button.on{background:#2a2620;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:8px 24px 40px}
+figure{margin:0}figure div{aspect-ratio:375/812;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #0002}
+figure div svg{width:100%;height:100%;display:block}figcaption{font-size:13px;margin-top:5px}
+</style></head><body>
+<header><h1>codescape</h1><p>Every image below is generated in your browser from code. No image files.</p></header>
+<div class="bar" id="t"></div><div class="bar"><button id="s">New variation</button></div>
+<div class="grid" id="g"></div>
+<script type="module">
+import { renderLandscape, SCENES, TIMES_OF_DAY } from './src/index.mjs';
+let time = 'day', seed = 0; const g = document.getElementById('g'), t = document.getElementById('t');
+function draw() { g.innerHTML = ''; for (const s of SCENES) { const f = document.createElement('figure'); f.innerHTML = `<div>${renderLandscape(s, { time, seed })}</div><figcaption>${s}</figcaption>`; g.appendChild(f); }
+  [...t.children].forEach(b => b.classList.toggle('on', b.textContent === time)); }
+for (const x of TIMES_OF_DAY) { const b = document.createElement('button'); b.textContent = x; b.onclick = () => { time = x; draw(); }; t.appendChild(b); }
+document.getElementById('s').onclick = () => { seed++; draw(); };
+draw();
+</script></body></html>
